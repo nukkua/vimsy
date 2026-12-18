@@ -1,9 +1,9 @@
 "use client"
 
+import {type Lesson } from "@/utils/lessons";
 import { applyMotion, MOTIONS } from "@/utils/vim-motions";
 import { useEffect, useReducer } from "react";
 
-export type Lesson = {id: string; title: string; text: string; sequence: string[]};
 const DURATION = 30;
 
 type Status = "idle" | "playing" | "won" | "lost";
