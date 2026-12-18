@@ -16,10 +16,35 @@
     --animate-shake: shake 220ms ease-out both;
 }
 
+html {
+    scroll-behavior: smooth;
+    /* los anchors no se esconden bajo la barra sticky del juego */
+    scroll-padding-top: 6rem;
+}
+
 body {
     background: var(--color-void);
     color: var(--color-ink);
     font-family: var(--font-mono);
+}
+
+/* foco siempre visible: todo se maneja con teclado */
+:focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
   @keyframes shake {

@@ -1,17 +1,17 @@
 "use client"
-import { useEffect } from "react";
 
 type BoardProps = {
     text: string;
     cursor: number;
     target: number;
-    start: () => void;
 };
 
-export function Board({ text, cursor, target, start }: BoardProps) {
-    useEffect(() => {}, [])
+export function Board({ text, cursor, target }: BoardProps) {
     return (
-      <pre className="whitespace-pre-wrap rounded-md border-2 border-neon/50 bg-panel p-5 font-mono text-lg leading-relaxed text-ink shadow-[0_0_20px_-8px_var(--color-neon),inset_0_0_40px_-28px_var(--color-neon)]">
+      <pre
+        aria-hidden="true"
+        className="whitespace-pre-wrap rounded-md border-2 border-neon/50 bg-panel p-5 font-mono text-lg leading-relaxed text-ink shadow-[0_0_20px_-8px_var(--color-neon),inset_0_0_40px_-28px_var(--color-neon)]"
+      >
         {text.split("").map((char, i) => {
           const isCursor = i === cursor;
           const isTarget = i === target;
